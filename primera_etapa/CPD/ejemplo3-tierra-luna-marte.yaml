@@ -1,0 +1,88 @@
+# Escenario Híbrido Tierra-Marte (5 Nodos para Proxmox / TFI)
+# Incluye 1 estación terrestre, 2 orbitadores relé en Marte y 2 rovers en superficie.
+name: ccsds-mars-5nodes-tfi
+epoch-s: 0.0
+
+duration-s: 518400.0     # 6 días (tamaño optimizado para demo web, sin superar 20k muestras)
+step-s: 30.0
+
+bodies:
+  - name: Earth
+    parent: Sun
+    mu-km3-s2: 398600.435436
+    radius-km: 6378.137
+    rotation-period-h: 23.9344696
+    obliquity-deg: 0.0
+    mass-kg: 5.97219e24
+    elements: { sma-km: 149598480.0, eccentricity: 0.016700, inclination-deg: 0.0,
+                raan-deg: 0.0, arg-periapsis-deg: 103.022, mean-anomaly-deg: 357.280,
+                orbit-period-s: 31558149.5 }
+  - name: Mars
+    parent: Sun
+    mu-km3-s2: 42828.375214
+    radius-km: 3389.5
+    rotation-period-h: 24.622962
+    obliquity-deg: 0.0
+    mass-kg: 6.4171e23
+    elements: { sma-km: 227944541.0, eccentricity: 0.093410, inclination-deg: 1.8476,
+                raan-deg: 49.483, arg-periapsis-deg: 286.689, mean-anomaly-deg: 315.753,
+                orbit-period-s: 59353338.8 }
+      
+  - name: Moon
+    parent: Earth
+    mu-km3-s2: 4902.800066
+    radius-km: 1737.4
+    rotation-period-h: 655.719864
+    obliquity-deg: 0.0
+    mass-kg: 7.342e22
+    elements: {
+      sma-km: 384748.0, 
+      eccentricity: 0.0216,
+      inclination-deg: 5.145,
+      raan-deg: 125.08,
+      arg-periapsis-deg: 318.15,
+      mean-anomaly-deg: 135.27,
+      orbit-period-s: 2360591.5
+    }
+
+nodes:
+
+  # ===== VM 2: Satélite Relé 1 en Marte (Trace Gas Orbiter) =====
+  - id: 120
+    name: mre1-relay-vm2
+    type: orbiter
+    central-body: Mars
+    elements: { sma-km: 3796.19, eccentricity: 0.0, inclination-deg: 74.0,
+                raan-deg: 0.0, arg-periapsis-deg: 0.0, true-anomaly-deg: 0.0 }
+    data-rate-bps: 4000000
+
+  # ===== VM 3: Satélite Relé 2 en Marte (MRO) =====
+  - id: 220
+    name: mre2-relay-vm3
+    type: orbiter
+    central-body: Mars
+    elements: { sma-km: 3655.0, eccentricity: 0.0078, inclination-deg: 92.7,
+                raan-deg: 95.9, arg-periapsis-deg: 258.9, true-anomaly-deg: 49.9 }
+    data-rate-bps: 4000000
+
+  # ===== VM 4: Rover 1 en Superficie de Marte (Rosalind Franklin) =====
+  - id: 11
+    name: mr1-rover-vm4
+    type: lander
+    central-body: Mars
+    latitude-deg: 18.159
+    longitude-deg: -24.334
+    altitude-m: 1122.7
+    constraints: { min-elevation-deg: 5.0 }
+    data-rate-bps: 15000000
+
+  # ===== VM 5: Rover 2 en Superficie de Marte (Perseverance) =====
+  - id: 21
+    name: mr2-rover-vm5
+    type: lander
+    central-body: Mars
+    latitude-deg: 18.439
+    longitude-deg: 77.503
+    altitude-m: 2389.2
+    constraints: { min-elevation-deg: 5.0 }
+    data-rate-bps: 15000000

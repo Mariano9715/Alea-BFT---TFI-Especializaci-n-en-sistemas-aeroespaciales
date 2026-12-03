@@ -1,0 +1,46 @@
+name: earth-moon-demo
+epoch: 2025-01-01T00:00:00Z
+duration-s: 86400
+step-s: 60
+nodes:
+  - id: 1001
+    name: c1o1
+    type: orbiter
+    central-body: Earth
+    elements: { altitude-km: 800, inclination-deg: 51.6, raan-deg: 0, true-anomaly-deg: 0 }
+    data-rate-bps: 1000
+    constraints: { max-range-km: 500000 }
+
+  - id: 1002
+    name: c1o2
+    type: orbiter
+    central-body: Earth
+    elements: { altitude-km: 800, inclination-deg: 51.6, raan-deg: 15, true-anomaly-deg: 15 }
+    data-rate-bps: 1000
+    constraints: { max-range-km: 500000 }
+
+  - id: 101
+    name: DSN-Goldstone
+    type: lander
+    central-body: Earth
+    latitude-deg: 35.426
+    longitude-deg: -116.89
+    altitude-m: 1000
+    data-rate-bps: 1000
+    constraints: { min-elevation-deg: 10 }
+
+  - id: 3001
+    name: Moon-Orbiter
+    type: orbiter
+    central-body: Moon
+    elements: { altitude-km: 100, inclination-deg: 45, raan-deg: 0, true-anomaly-deg: 0 }
+    data-rate-bps: 1000
+
+  - id: 3002
+    name: Moon-Base
+    type: lander
+    central-body: Moon
+    latitude-deg: 0
+    longitude-deg: 0
+    data-rate-bps: 1000
+    constraints: { min-elevation-deg: 5 }

@@ -1,0 +1,69 @@
+name: ccsds-mars-5nodes-tfi
+epoch-s: 0.0
+duration-s: 518400.0     # 6 días 
+step-s: 30.0
+
+bodies:
+  - name: Sun
+    mu-km3-s2: 132712440018.9
+    radius-km: 696340.0
+    rotation-period-h: 609.12
+    obliquity-deg: 7.25
+    mass-kg: 1.9885e30
+    elements: { sma-km: 1.0, eccentricity: 0.0, inclination-deg: 0.0,
+                raan-deg: 0.0, arg-periapsis-deg: 0.0, mean-anomaly-deg: 0.0,
+                orbit-period-s: 0.0 }
+  - name: Mars
+    parent: Sun
+    mu-km3-s2: 42828.375214
+    radius-km: 3389.5
+    rotation-period-h: 24.622962
+    obliquity-deg: 0.0
+    mass-kg: 6.4171e23
+    elements: { sma-km: 227944541.0, eccentricity: 0.093410, inclination-deg: 1.8476,
+                raan-deg: 49.483, arg-periapsis-deg: 286.689, mean-anomaly-deg: 315.753,
+                orbit-period-s: 59353338.8 }
+
+nodes:
+  # 3 Orbitadores Relé
+  - id: 101
+    name: mre1-relay-vm1
+    type: orbiter
+    central-body: Mars
+    elements: { sma-km: 3796.19, eccentricity: 0.0, inclination-deg: 74.0, raan-deg: 0.0, arg-periapsis-deg: 0.0, true-anomaly-deg: 0.0 }
+    data-rate-bps: 4000000
+
+  - id: 102
+    name: mre2-relay-vm2
+    type: orbiter
+    central-body: Mars
+    elements: { sma-km: 3655.0, eccentricity: 0.0078, inclination-deg: 92.7, raan-deg: 95.9, arg-periapsis-deg: 258.9, true-anomaly-deg: 49.9 }
+    data-rate-bps: 4000000
+
+  - id: 103
+    name: mre3-relay-vm3
+    type: orbiter
+    central-body: Mars
+    elements: { sma-km: 3850.0, eccentricity: 0.002, inclination-deg: 45.0, raan-deg: 180.0, arg-periapsis-deg: 45.0, true-anomaly-deg: 120.0 }
+    data-rate-bps: 4000000
+
+  # 2 Rovers en Superficie
+  - id: 201
+    name: mr1-rover-vm4
+    type: lander
+    central-body: Mars
+    latitude-deg: 18.159
+    longitude-deg: -24.334
+    altitude-m: 1122.7
+    constraints: { min-elevation-deg: 5.0 }
+    data-rate-bps: 15000000
+
+  - id: 202
+    name: mr2-rover-vm5
+    type: lander
+    central-body: Mars
+    latitude-deg: 18.439
+    longitude-deg: 77.503
+    altitude-m: 2389.2
+    constraints: { min-elevation-deg: 5.0 }
+    data-rate-bps: 15000000
